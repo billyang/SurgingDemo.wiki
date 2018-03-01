@@ -30,3 +30,82 @@ ApiGateway 使用 surging 的例子，当然正式开发建议自己重写 ApiGa
 假设你已经把SurgingDemo已运行起来了，即可对根据Dapper对User进行增删改查
 ![dapper](https://github.com/billyang/SurgingDemo/blob/master/docs/dapperCURD.png)
 
+介绍一下本示例各项目的职责，
+Bill.Demo.Core 用户定义数据模型
+
+Bill.Demo.DapperCore Dapper仓储
+其中仓储需继承 UserRepository: Surging.Core.CPlatform.Ioc.BaseRepository
+
+Bill.Demo.IModuleServices 和Surging项目一样，定义模块服务接口以及领域模型
+`
+        Task<UserDto> GetUserById(Int64 id);
+        
+        Task<Boolean> UpdateUser(UserDto user);
+
+        Task<Boolean> DeleteUser(Int64 userId);`
+
+
+Bill.Demo.ModuleServices 和Surging项目一样，实现模块服务
+如：
+`
+        public async Task<UserDto> GetUserById(Int64 id)
+        {
+            var user = await _repository.GetEntityById(id);
+            return new UserDto()
+            {
+                Id = user.Id,
+                EmailAddress = user.EmailAddress,
+                Name = user.Name,
+                PhoneNumber = user.PhoneNumber,
+                Surname = user.Surname,
+                TenantId = user.TenantId,
+                FullName = user.FullName,
+            };
+        }
+
+        public async Task<Boolean> UpdateUser(UserDto user)
+        {
+            var entity = await _repository.GetEntityById(user.Id);
+            entity.Name = user.Name;
+            entity.Password = user.Password;
+            entity.FullName = user.FullName;
+            entity.Surname = user.Surname;
+            entity.EmailAddress = user.EmailAddress;
+            entity.PhoneNumber = user.PhoneNumber;
+
+            return await _repository.Update(entity);
+
+        }
+
+        public async Task<Boolean> DeleteUser(Int64 userId)
+        {
+            return await _repository.Delete(userId);
+        }
+`
+
+Bill.Demo.Web 客户端
+`
+        public async Task<IActionResult> Delete(Int64 id)
+        {
+            var service = ServiceLocator.GetService<IServiceProxyFactory>();
+            var userProxy = service.CreateProxy<IUserService>("User");
+            await userProxy.DeleteUser(id);
+
+            return RedirectToAction("User");
+        }
+
+        public async Task<JsonResult> GetUser(Int64 id)
+        {
+            var service = ServiceLocator.GetService<IServiceProxyFactory>();
+            var userProxy = service.CreateProxy<IUserService>("User");
+            var output= await userProxy.GetUserById(id);
+
+            return new JsonResult(output);
+        }
+        public async Task<JsonResult> Update(UserDto dto)
+        {
+            var service = ServiceLocator.GetService<IServiceProxyFactory>();
+            var userProxy = service.CreateProxy<IUserService>("User");
+            var output = await userProxy.UpdateUser(dto);
+            return new JsonResult(output);
+        }`

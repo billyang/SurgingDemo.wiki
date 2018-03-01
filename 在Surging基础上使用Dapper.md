@@ -37,8 +37,7 @@ Bill.Demo.DapperCore Dapper仓储
 其中仓储需继承 UserRepository: Surging.Core.CPlatform.Ioc.BaseRepository
 
 Bill.Demo.IModuleServices 和Surging项目一样，定义模块服务接口以及领域模型
-`
-        Task<UserDto> GetUserById(Int64 id);
+`Task<UserDto> GetUserById(Int64 id);
         
         Task<Boolean> UpdateUser(UserDto user);
 
@@ -47,8 +46,8 @@ Bill.Demo.IModuleServices 和Surging项目一样，定义模块服务接口以�
 
 Bill.Demo.ModuleServices 和Surging项目一样，实现模块服务
 如：
-`
-        public async Task<UserDto> GetUserById(Int64 id)
+
+`public async Task<UserDto> GetUserById(Int64 id)
         {
             var user = await _repository.GetEntityById(id);
             return new UserDto()
@@ -84,8 +83,8 @@ Bill.Demo.ModuleServices 和Surging项目一样，实现模块服务
 `
 
 Bill.Demo.Web 客户端
-`
-        public async Task<IActionResult> Delete(Int64 id)
+
+`public async Task<IActionResult> Delete(Int64 id)
         {
             var service = ServiceLocator.GetService<IServiceProxyFactory>();
             var userProxy = service.CreateProxy<IUserService>("User");

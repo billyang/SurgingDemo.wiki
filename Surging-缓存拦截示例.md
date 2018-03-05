@@ -17,10 +17,9 @@ Task<UserDto> GetUserById(Int64 id);
 Task<Boolean> DeleteUser(Int64 userId);
 ````
 以下这段是引用作者的原话<br/>
-1.传递的方法参数如果是model类型,就需要设置 [CacheKey(1)]来标识缓存key, 比如传递UserModel，<br/>
-设置UserId 为1，Name 为fanly, 设置的KEY为GetUserName_name_{1}<br/>
-那么缓存的key就会生成GetUserName_name_fanly, key 如果设置为GetUserName_id_{0}<br/>
-那么缓存的key就会生成GetUserName_id_1<br/>
+1.传递的方法参数如果是model类型,就需要设置 [CacheKey(1)]来标识缓存key, 比如传递UserModel，设置UserId 为1，Name 为fanly,  <br/>
+设置的KEY为GetUserName_name_{1}，那么缓存的key就会生成GetUserName_name_fanly； <br/>
+key 如果设置为GetUserName_id_{0}，那么缓存的key就会生成GetUserName_id_1<br/>
 2. 传递的方法参数是string,int 类型就不需要设置 [CacheKey(1)]
 ```C#
    [ProtoContract]

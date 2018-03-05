@@ -36,8 +36,7 @@ Task<Boolean> DeleteUser(Int64 userId);
 ````
 
 通过Redis客户端查看Redis数据<br/>
-当执行Get时，[InterceptMethod(CachingMethod.Get, Key = "GetUser_id_{0}", CacheSectionType = SectionType.ddlCache, Mode = CacheTargetType.Redis, Time = 480)]
-可以通过Redis查询到surging已经成功将数据拦截到了Redis中
+当执行Get时，可以通过Redis查询到surging已经成功将数据拦截到了Redis中
 ```
 127.0.0.1:6379> select 1
 OK
@@ -46,8 +45,7 @@ OK
 2) "_ddlCache_GetUser_id_2"
 ```
 
-执行Remove时， [InterceptMethod(CachingMethod.Remove, "GetUser_id_{0}", CacheSectionType = SectionType.ddlCache, Mode = CacheTargetType.Redis)] 
-surging删除了Redis缓存
+执行Remove时， surging删除了Redis缓存
 ```
 127.0.0.1:6379[1]> keys *
 1) "_ddlCache_GetUser_id_2"

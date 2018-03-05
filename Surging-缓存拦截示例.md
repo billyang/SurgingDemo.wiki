@@ -46,7 +46,7 @@ OK
 2) "_ddlCache_GetUser_id_2"
 ```
 
-执行Removes时， [InterceptMethod(CachingMethod.Remove, "GetUser_id_{0}", CacheSectionType = SectionType.ddlCache, Mode = CacheTargetType.Redis)] 
+执行Remove时， [InterceptMethod(CachingMethod.Remove, "GetUser_id_{0}", CacheSectionType = SectionType.ddlCache, Mode = CacheTargetType.Redis)] 
 surging删除了Redis缓存
 ```
 127.0.0.1:6379[1]> keys *
